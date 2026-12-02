@@ -15,6 +15,7 @@ export const SITE = {
 export const CATEGORIES = [
   "Tortas",
   "Tortas de cumpleaños",
+  "Mesas dulces",
   "Chocotortas",
   "Tartas",
   "Postres",

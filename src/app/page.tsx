@@ -3,6 +3,7 @@ import { Camera, Chat, Clock, Heart, Paw, Pin, Seal } from "@/components/icons";
 import { SITE, waLink } from "@/lib/config";
 
 const HELLO = "¡Hola Gabi! Te escribo desde tu página, quería hacer un pedido.";
+const MESA = "¡Hola Gabi! Quería consultarte por una mesa dulce. Es para (tipo de evento), el (fecha), para (cantidad) personas.";
 
 function HeartRule() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
           </a>
           <nav className="site-nav" aria-label="Secciones">
             <a href="#productos">Productos</a>
+            <a href="#mesas-dulces">Mesas dulces</a>
             <a href="#como-pedir">Cómo pedir</a>
             <a href="#contacto">Contacto</a>
           </nav>
@@ -40,7 +42,7 @@ export default function Home() {
                 Tortas hechas <em>con amor</em> para tus días especiales
               </h1>
               <p className="lead">
-                {SITE.tagline}. Tortas de cumpleaños, chocotortas, tartas, postres y desayunos hechos a mano en San Nicolás.
+                {SITE.tagline}. Tortas de cumpleaños, mesas dulces, chocotortas, tartas, postres y desayunos hechos a mano en San Nicolás.
               </p>
               <div className="ctas">
                 <a className="btn" href="#productos">
@@ -62,7 +64,37 @@ export default function Home() {
 
         <Catalog />
 
-        <section className="section" id="como-pedir">
+        <section className="section mesas" id="mesas-dulces">
+          <div className="wrap mesas-grid">
+            <div>
+              <span className="eyebrow">Para tus eventos</span>
+              <h2>Mesas dulces</h2>
+              <p className="mesas-lead">
+                Armo la mesa dulce completa para cumpleaños, primer añito, bautismos, comuniones, casamientos y eventos de empresa: torta
+                principal y todo lo que la acompaña, con la temática y los colores de tu fiesta.
+              </p>
+              <a className="btn" href={waLink(MESA)} target="_blank" rel="noopener noreferrer">
+                <Chat /> Cotizar mi mesa dulce
+              </a>
+            </div>
+            <ul className="mesas-list">
+              <li>
+                <strong>Torta principal</strong>
+                <span>Decorada a tu gusto, de uno o más pisos.</span>
+              </li>
+              <li>
+                <strong>Dulces para acompañar</strong>
+                <span>Cupcakes, alfajores, cookies, shots, mini tartas, brownies y más.</span>
+              </li>
+              <li>
+                <strong>A medida</strong>
+                <span>Según la cantidad de invitados, la temática y tu presupuesto.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="section alt" id="como-pedir">
           <div className="wrap">
             <div className="section-head">
               <div>
