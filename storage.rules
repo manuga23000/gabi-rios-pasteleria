@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ⚠️ Cambiá este email por el de Gabi, EN MINÚSCULAS (el mismo que en firestore.rules y .env.local)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email.lower() in ['gabi@ejemplo.com'];
+    }
+
+    match /products/{productId}/{fileName} {
+      allow read: if true;
+      // Las fotos llegan ya comprimidas desde el panel (pesan ~150-400 KB).
+      // Topes duros para que nadie pueda llenar el espacio gratis.
+      allow create: if isAdmin() && (
+        (request.resource.contentType.matches('image/.*') && request.resource.size < 3 * 1024 * 1024)
+        || (request.resource.contentType.matches('video/.*') && request.resource.size < 50 * 1024 * 1024)
+      );
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
