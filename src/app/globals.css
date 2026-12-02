@@ -882,8 +882,8 @@ body::before {
   right: calc(18px + env(safe-area-inset-right, 0px));
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   z-index: 50;
-  width: 58px;
-  height: 58px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   background: var(--ivory);
   color: var(--ink);
@@ -896,8 +896,8 @@ body::before {
   transform: scale(1.06);
 }
 .fab svg {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
 }
 
 /* ---------- mesas dulces ---------- */

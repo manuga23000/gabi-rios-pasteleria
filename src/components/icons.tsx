@@ -18,7 +18,12 @@ export const Heart = (p: P) => (
 export const Chat = (p: P) => (
   <svg {...base(p)}>
     <path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z" />
-    <path d="M9 8.6c.3 2.9 2.6 5.3 5.6 5.7l1-1.3-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z" fill="currentColor" stroke="none" />
+    <path
+      d="M9 8.6c.3 2.9 2.6 5.3 5.6 5.7l1-1.3-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z"
+      fill="currentColor"
+      stroke="none"
+      transform="translate(12.3 11.4) scale(1.5) translate(-12.3 -11.4)"
+    />
   </svg>
 );
 export const Camera = (p: P) => (
