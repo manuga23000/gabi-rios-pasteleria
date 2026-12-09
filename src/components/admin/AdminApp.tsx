@@ -2,19 +2,23 @@
 
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { useEffect, useState } from "react";
-import { ADMIN_EMAILS } from "@/lib/config";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import Dashboard from "./Dashboard";
 import Login from "./Login";
 
 export default function AdminApp() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
+  const [allowed, setAllowed] = useState<boolean | null>(null);
 
   useEffect(() => {
     if (!isFirebaseConfigured) return;
     let unsub = () => {};
-    import("@/lib/admin-api").then(({ adminAuth }) => {
-      unsub = onAuthStateChanged(adminAuth(), setUser);
+    import("@/lib/admin-api").then(({ adminAuth, isAdminUser }) => {
+      unsub = onAuthStateChanged(adminAuth(), async (u) => {
+        setAllowed(null);
+        setUser(u);
+        if (u) setAllowed(await isAdminUser(u.uid));
+      });
     });
     return () => unsub();
   }, []);
@@ -30,7 +34,7 @@ export default function AdminApp() {
     );
   }
 
-  if (user === undefined) {
+  if (user === undefined || (user && allowed === null)) {
     return (
       <div className="adm-center">
         <div className="spinner" aria-label="Cargando" />
@@ -40,7 +44,6 @@ export default function AdminApp() {
 
   if (!user) return <Login />;
 
-  const allowed = ADMIN_EMAILS.length === 0 || ADMIN_EMAILS.includes((user.email || "").toLowerCase());
   if (!allowed) {
     return (
       <div className="adm-center">

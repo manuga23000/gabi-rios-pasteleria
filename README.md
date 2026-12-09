@@ -44,11 +44,14 @@ Hoy Firebase pide activar el **plan Blaze** para usar Storage. Blaze tiene la mi
 2. Andá a Google Cloud → **Facturación → Presupuestos y alertas** y creá un presupuesto de **US$ 1** con alertas por email. Así, si algo raro pasara, te enterás enseguida. (La alerta avisa, no corta el servicio.)
 3. **Storage → Comenzar**. Elegí una ubicación de EE. UU. (`us-east1`, `us-central1` o `us-west1`), que son las que tienen la capa gratis "Always Free".
 
-### 5. Poner el email de Gabi en las reglas
-Reemplazá `gabi@ejemplo.com` **en minúsculas** en:
-- `firestore.rules`
-- `storage.rules`
-- `.env.local` → `NEXT_PUBLIC_ADMIN_EMAILS`
+### 5. Dar permiso de admin (sin escribir ningún email en el código)
+1. **Authentication → Usuarios**: copiá el **UID** de la cuenta que va a administrar.
+2. **Firestore Database → Datos → Iniciar colección**: ID de colección `admins`.
+3. **ID del documento**: pegá el UID. Agregá un campo `rol` (string) con el valor `admin` → **Guardar**.
+4. **Firestore → Reglas**: pegá el contenido de `firestore.rules` → **Publicar**.
+5. **Storage → Reglas**: pegá el contenido de `storage.rules` → **Publicar**. Si la consola pide permiso para que Storage lea Firestore, aceptalo (lo usa para saber quién es admin).
+
+Para sumar otra persona más adelante, creá otro documento en `admins` con su UID.
 
 ### 6. Publicar (opción A: Firebase Hosting, gratis)
 ```bash
@@ -84,10 +87,7 @@ npx firebase emulators:start --project demo-gabi --only auth,firestore,storage
 # en otra terminal:
 npm run dev
 ```
-Creá la usuaria de prueba en el emulador:
-```bash
-curl -X POST "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo" -H "content-type: application/json" -d '{"email":"gabi@ejemplo.com","password":"secreta123"}'
-```
+Creá una usuaria de prueba en el emulador y después, en Firestore del emulador, un documento `admins/{UID}` para darle permiso.
 
 ## Costos: por qué queda en $0
 

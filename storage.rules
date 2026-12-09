@@ -3,10 +3,10 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
 
-    // ⚠️ Cambiá este email por el de Gabi, EN MINÚSCULAS (el mismo que en firestore.rules y .env.local)
+    // Misma lista de admins que Firestore (documento /admins/{UID})
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email.lower() in ['gabi@ejemplo.com'];
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
     }
 
     match /products/{productId}/{fileName} {

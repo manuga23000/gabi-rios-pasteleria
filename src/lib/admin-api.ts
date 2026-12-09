@@ -3,6 +3,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   setDoc,
   updateDoc,
@@ -41,6 +42,15 @@ const storage = () => {
 const ref = (path: string) => storageRef(storage(), path);
 
 const col = () => collection(db(), "products");
+
+/** ¿Esta cuenta figura en /admins? (lo controlan las reglas, no un email en el código) */
+export async function isAdminUser(uid: string) {
+  try {
+    return (await getDoc(doc(db(), "admins", uid))).exists();
+  } catch {
+    return false;
+  }
+}
 
 export function newProductId() {
   return doc(col()).id;
