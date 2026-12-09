@@ -150,3 +150,9 @@ export const Clock = (p: P) => (
     <path d="M12 7v5l3 2" />
   </svg>
 );
+export const Bag = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" />
+    <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+  </svg>
+);

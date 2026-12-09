@@ -3,9 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import { SITE, formatPrice, waLink } from "@/lib/config";
 import type { Product } from "@/lib/types";
-import { Chat, Close, Play } from "./icons";
+import { Bag, Chat, Close, Play } from "./icons";
 
-export default function ProductModal({ product, onClose }: { product: Product; onClose: () => void }) {
+export default function ProductModal({
+  product,
+  inCart,
+  onAdd,
+  onOpenCart,
+  onClose,
+}: {
+  product: Product;
+  inCart: number;
+  onAdd: (qty: number) => void;
+  onOpenCart: () => void;
+  onClose: () => void;
+}) {
+  const [qty, setQty] = useState(1);
   const slidesRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [index, setIndex] = useState(0);
@@ -133,10 +146,29 @@ export default function ProductModal({ product, onClose }: { product: Product; o
               </>
             )}
           </dl>
-          <a className="btn" href={waLink(message)} target="_blank" rel="noopener noreferrer">
+          <div className="buy">
+            <div className="qty" aria-label="Cantidad">
+              <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Menos">
+                −
+              </button>
+              <span>{qty}</span>
+              <button onClick={() => setQty((q) => Math.min(99, q + 1))} aria-label="Más">
+                +
+              </button>
+            </div>
+            <button className="btn grow" onClick={() => onAdd(qty)}>
+              <Bag /> Agregar al pedido
+            </button>
+          </div>
+          {inCart > 0 && (
+            <button className="in-cart" onClick={onOpenCart}>
+              Tenés {inCart} en tu pedido · Ver pedido
+            </button>
+          )}
+          <a className="btn outline" href={waLink(message)} target="_blank" rel="noopener noreferrer">
             <Chat /> Consultar por WhatsApp
           </a>
-          <button className="share" onClick={share}>
+          <button className="share" onClick={share} style={{ marginTop: 0 }}>
             {shareMsg || "Compartir esta torta"}
           </button>
         </div>

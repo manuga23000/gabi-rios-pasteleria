@@ -12,6 +12,7 @@ Página de productos de **Gabi Rios Pastelería** (San Nicolás de los Arroyos) 
 - Portada con el logo, productos destacados, catálogo con filtro por categoría, cómo pedir, habilitación de Bromatología y contacto.
 - Cada producto abre una ficha con galería de fotos, video y botón "Consultar por WhatsApp" con el mensaje ya escrito.
 - Cada producto tiene un link propio para compartir (`/#torta-ID`).
+- **Carrito "Mi pedido"**: se agregan productos con cantidad, se completa nombre, fecha, retiro/envío y comentarios, y "Enviar pedido por WhatsApp" abre el chat con Gabi con el pedido ya escrito y el total. Los productos sin precio van "a consultar". No hay pago online: el pedido se confirma por WhatsApp. El carrito queda guardado en el navegador del cliente.
 
 **Panel** (`/admin`)
 - Login con email y contraseña ("Olvidé mi contraseña" incluido).
