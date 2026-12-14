@@ -240,7 +240,54 @@ body::before {
   overflow: hidden;
   border-bottom: 1px solid var(--line-on-ink);
 }
+.hero-bg,
+.hero-bg::after {
+  position: absolute;
+  inset: 0;
+}
+.hero-bg::after {
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(12, 11, 10, 0.93) 0%, rgba(12, 11, 10, 0.78) 48%, rgba(12, 11, 10, 0.5) 100%),
+    linear-gradient(0deg, rgba(12, 11, 10, 0.9) 0%, rgba(12, 11, 10, 0) 35%);
+}
+.hero-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: hero-fade 28s infinite, hero-zoom 28s infinite;
+}
+.hero-bg picture:nth-child(1) img {
+  opacity: 1;
+  animation-delay: -1.4s;
+}
+.hero-bg picture:nth-child(2) img {
+  animation-delay: 5.6s;
+}
+.hero-bg picture:nth-child(3) img {
+  animation-delay: 12.6s;
+}
+.hero-bg picture:nth-child(4) img {
+  animation-delay: 19.6s;
+}
+@keyframes hero-fade {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  25% { opacity: 1; }
+  30% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes hero-zoom {
+  0% { transform: scale(1.02); }
+  30% { transform: scale(1.1); }
+  100% { transform: scale(1.1); }
+}
 .hero .wrap {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
@@ -320,6 +367,10 @@ body::before {
     padding-block: 40px 56px;
     gap: 40px;
     text-align: center;
+  }
+  .hero-bg::after {
+    background:
+      linear-gradient(180deg, rgba(12, 11, 10, 0.55) 0%, rgba(12, 11, 10, 0.82) 45%, rgba(12, 11, 10, 0.94) 100%);
   }
   .hero-logo {
     order: -1;
@@ -1326,4 +1377,94 @@ body::before {
 .sent-actions .btn {
   flex: 1 1 150px;
   padding-inline: 14px;
+}
+
+/* ---------- galería de trabajos ---------- */
+.gallery {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.gallery .section-head {
+  align-items: flex-end;
+}
+.marquee {
+  margin-top: 8px;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee 70s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-track li {
+  flex: none;
+  width: clamp(200px, 22vw, 270px);
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1c1a18;
+  box-shadow: 0 0 0 1px var(--line-on-ink);
+}
+.marquee-track img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.marquee-track li:hover img {
+  transform: scale(1.05);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+
+/* ---------- fotos de mesas dulces ---------- */
+.mesas-fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+.mesas-fotos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--line-on-ink);
+}
+@media (max-width: 700px) {
+  .mesas-fotos {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .mesas-fotos img:first-child {
+    grid-column: 1 / -1;
+  }
+  .gallery .section-head .btn {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg img {
+    animation: none;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
 }
