@@ -156,3 +156,17 @@ export const Bag = (p: P) => (
     <path d="M9 10V7a3 3 0 0 1 6 0v3" />
   </svg>
 );
+export const Grid2 = (p: P) => (
+  <svg {...base(p)}>
+    <rect x="4" y="4" width="7" height="7" rx="1.5" />
+    <rect x="13" y="4" width="7" height="7" rx="1.5" />
+    <rect x="4" y="13" width="7" height="7" rx="1.5" />
+    <rect x="13" y="13" width="7" height="7" rx="1.5" />
+  </svg>
+);
+export const Grid1 = (p: P) => (
+  <svg {...base(p)}>
+    <rect x="5" y="4" width="14" height="7" rx="1.5" />
+    <rect x="5" y="13" width="14" height="7" rx="1.5" />
+  </svg>
+);

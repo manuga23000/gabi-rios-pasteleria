@@ -1,4 +1,5 @@
 import Catalog from "@/components/Catalog";
+import Gallery from "@/components/Gallery";
 import { Camera, Chat, Clock, Heart, Paw, Pin, Seal } from "@/components/icons";
 import { SITE, waLink } from "@/lib/config";
 
@@ -142,22 +143,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="marquee">
-            <ul className="marquee-track">
-              {[...GALLERY, ...GALLERY].map(([f, alt], i) => (
-                <li key={i} aria-hidden={i >= GALLERY.length || undefined}>
-                  <img
-                    src={`/fotos/g-${f}.webp`}
-                    alt={i < GALLERY.length ? alt : ""}
-                    width={480}
-                    height={640}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Gallery photos={GALLERY} />
         </section>
 
         <section className="section mesas" id="mesas-dulces">

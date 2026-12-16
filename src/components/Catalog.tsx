@@ -2,14 +2,25 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, formatPrice } from "@/lib/config";
-import { cartTotals, loadCart, saveCart, syncCart, type CartItem } from "@/lib/cart";
-import { cacheIsFresh, fetchPublicProducts, readCache } from "@/lib/public-products";
+import {
+  cartTotals,
+  loadCart,
+  saveCart,
+  syncCart,
+  type CartItem,
+} from "@/lib/cart";
+import {
+  cacheIsFresh,
+  fetchPublicProducts,
+  readCache,
+} from "@/lib/public-products";
 import type { Product } from "@/lib/types";
 import CartDrawer from "./CartDrawer";
-import { Bag, Heart, ImageIcon, Play, Plus } from "./icons";
+import { Bag, Grid1, Grid2, Heart, ImageIcon, Play, Plus } from "./icons";
 import ProductModal from "./ProductModal";
 
 const HASH = "#torta-";
+const VIEW_KEY = "gr-view-v1";
 
 export default function Catalog() {
   const [items, setItems] = useState<Product[] | null>(null);
@@ -21,6 +32,19 @@ export default function Catalog() {
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimer = useRef<number | undefined>(undefined);
+  // Vista del catálogo en celulares: 2 por fila (por defecto) o 1 grande
+  const [cols, setCols] = useState<1 | 2>(2);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(VIEW_KEY) === "1") setCols(1);
+    } catch {}
+  }, []);
+  const changeCols = (c: 1 | 2) => {
+    setCols(c);
+    try {
+      localStorage.setItem(VIEW_KEY, String(c));
+    } catch {}
+  };
 
   // Carrito: se guarda en este navegador y se actualiza con los precios publicados
   useEffect(() => setCart(loadCart()), []);
@@ -32,7 +56,10 @@ export default function Catalog() {
   const addToCart = useCallback((p: Product, qty = 1) => {
     setCart((c) => {
       const found = c.find((i) => i.id === p.id);
-      if (found) return c.map((i) => (i.id === p.id ? { ...i, qty: Math.min(99, i.qty + qty) } : i));
+      if (found)
+        return c.map((i) =>
+          i.id === p.id ? { ...i, qty: Math.min(99, i.qty + qty) } : i,
+        );
       return [...c, { id: p.id, name: p.name, price: p.price, qty }];
     });
     setToast(`${p.name} agregado al pedido`);
@@ -40,9 +67,16 @@ export default function Catalog() {
     toastTimer.current = window.setTimeout(() => setToast(""), 2200);
   }, []);
   const setQty = useCallback((id: string, qty: number) => {
-    setCart((c) => (qty <= 0 ? c.filter((i) => i.id !== id) : c.map((i) => (i.id === id ? { ...i, qty: Math.min(99, qty) } : i))));
+    setCart((c) =>
+      qty <= 0
+        ? c.filter((i) => i.id !== id)
+        : c.map((i) => (i.id === id ? { ...i, qty: Math.min(99, qty) } : i)),
+    );
   }, []);
-  const removeItem = useCallback((id: string) => setCart((c) => c.filter((i) => i.id !== id)), []);
+  const removeItem = useCallback(
+    (id: string) => setCart((c) => c.filter((i) => i.id !== id)),
+    [],
+  );
   const clearCart = useCallback(() => setCart([]), []);
   const closeCart = useCallback(() => setCartOpen(false), []);
   const { count, total } = cartTotals(cart);
@@ -91,11 +125,18 @@ export default function Catalog() {
 
   const categories = useMemo(() => {
     const used = new Set(items?.map((p) => p.category));
-    return ["Todo", ...CATEGORIES.filter((c) => used.has(c)), ...[...used].filter((c) => !(CATEGORIES as readonly string[]).includes(c))];
+    return [
+      "Todo",
+      ...CATEGORIES.filter((c) => used.has(c)),
+      ...[...used].filter(
+        (c) => !(CATEGORIES as readonly string[]).includes(c),
+      ),
+    ];
   }, [items]);
 
   const featured = items?.filter((p) => p.featured && p.images.length) ?? [];
-  const list = items?.filter((p) => filter === "Todo" || p.category === filter) ?? [];
+  const list =
+    items?.filter((p) => filter === "Todo" || p.category === filter) ?? [];
 
   return (
     <>
@@ -110,8 +151,19 @@ export default function Catalog() {
             </div>
             <div className="featured-strip">
               {featured.map((p) => (
-                <button key={p.id} className="featured-card" onClick={() => show(p)}>
-                  <img src={p.images[0].thumb.url} alt={p.name} loading="lazy" decoding="async" width={p.images[0].thumb.w} height={p.images[0].thumb.h} />
+                <button
+                  key={p.id}
+                  className="featured-card"
+                  onClick={() => show(p)}
+                >
+                  <img
+                    src={p.images[0].thumb.url}
+                    alt={p.name}
+                    loading="lazy"
+                    decoding="async"
+                    width={p.images[0].thumb.w}
+                    height={p.images[0].thumb.h}
+                  />
                   <span className="cap">
                     <strong>{p.name}</strong>
                     <span>{formatPrice(p.price)}</span>
@@ -129,12 +181,24 @@ export default function Catalog() {
             <div>
               <span className="eyebrow">Lo que hago</span>
               <h2>Productos</h2>
-              <p>Tocá cualquier producto para ver más fotos, videos y consultarme por WhatsApp.</p>
+              <p>
+                Tocá cualquier producto para ver más fotos, videos y consultarme
+                por WhatsApp.
+              </p>
             </div>
             {categories.length > 2 && (
-              <div className="chips" role="group" aria-label="Filtrar por categoría">
+              <div
+                className="chips"
+                role="group"
+                aria-label="Filtrar por categoría"
+              >
                 {categories.map((c) => (
-                  <button key={c} className="chip" aria-pressed={filter === c} onClick={() => setFilter(c)}>
+                  <button
+                    key={c}
+                    className="chip"
+                    aria-pressed={filter === c}
+                    onClick={() => setFilter(c)}
+                  >
                     {c}
                   </button>
                 ))}
@@ -143,7 +207,11 @@ export default function Catalog() {
           </div>
 
           {items === null && !error && (
-            <div className="grid" aria-busy="true" aria-label="Cargando productos">
+            <div
+              className="grid"
+              aria-busy="true"
+              aria-label="Cargando productos"
+            >
               {Array.from({ length: 4 }, (_, i) => (
                 <div key={i} className="skeleton" />
               ))}
@@ -153,18 +221,55 @@ export default function Catalog() {
           {(error || (items && items.length === 0)) && (
             <div className="empty">
               <span className="eyebrow">Muy pronto</span>
-              <p>Estoy cargando mis productos. Mientras tanto, escribime por WhatsApp o mirá mi Instagram.</p>
+              <p>
+                Estoy cargando mis productos. Mientras tanto, escribime por
+                WhatsApp o mirá mi Instagram.
+              </p>
             </div>
           )}
 
           {list.length > 0 && (
-            <div className="grid">
+            <div
+              className="view-toggle"
+              role="group"
+              aria-label="Vista de productos"
+            >
+              <button
+                aria-pressed={cols === 2}
+                onClick={() => changeCols(2)}
+                aria-label="Ver de a dos"
+              >
+                <Grid2 />
+              </button>
+              <button
+                aria-pressed={cols === 1}
+                onClick={() => changeCols(1)}
+                aria-label="Ver de a uno"
+              >
+                <Grid1 />
+              </button>
+            </div>
+          )}
+
+          {list.length > 0 && (
+            <div className={cols === 1 ? "grid one" : "grid"}>
               {list.map((p) => (
                 <article key={p.id} className="card">
-                  <button className="card-open" onClick={() => show(p)} aria-label={`Ver ${p.name}`}>
+                  <button
+                    className="card-open"
+                    onClick={() => show(p)}
+                    aria-label={`Ver ${p.name}`}
+                  >
                     <div className="ph">
                       {p.images[0] && (
-                        <img src={p.images[0].thumb.url} alt={p.name} loading="lazy" decoding="async" width={p.images[0].thumb.w} height={p.images[0].thumb.h} />
+                        <img
+                          src={p.images[0].thumb.url}
+                          alt={p.name}
+                          loading="lazy"
+                          decoding="async"
+                          width={p.images[0].thumb.w}
+                          height={p.images[0].thumb.h}
+                        />
                       )}
                       <div className="badges">
                         {p.featured && (
@@ -190,9 +295,18 @@ export default function Catalog() {
                   <div className="row">
                     <span>
                       <span className="price">{formatPrice(p.price)}</span>
-                      {p.portions && <span className="portions"> · {p.portions}</span>}
+                      {p.portions && (
+                        <span className="portions">
+                          <span className="sep"> · </span>
+                          {p.portions}
+                        </span>
+                      )}
                     </span>
-                    <button className={`add-btn ${qtyOf(p.id) ? "in" : ""}`} onClick={() => addToCart(p)} aria-label={`Agregar ${p.name} al pedido`}>
+                    <button
+                      className={`add-btn ${qtyOf(p.id) ? "in" : ""}`}
+                      onClick={() => addToCart(p)}
+                      aria-label={`Agregar ${p.name} al pedido`}
+                    >
                       <Plus />
                       {qtyOf(p.id) ? <span>{qtyOf(p.id)}</span> : null}
                     </button>
@@ -226,7 +340,15 @@ export default function Catalog() {
           {total > 0 && <span className="price">{formatPrice(total)}</span>}
         </button>
       )}
-      {cartOpen && <CartDrawer items={cart} onQty={setQty} onRemove={removeItem} onClear={clearCart} onClose={closeCart} />}
+      {cartOpen && (
+        <CartDrawer
+          items={cart}
+          onQty={setQty}
+          onRemove={removeItem}
+          onClear={clearCart}
+          onClose={closeCart}
+        />
+      )}
       {toast && (
         <div className="toast" role="status">
           {toast}
